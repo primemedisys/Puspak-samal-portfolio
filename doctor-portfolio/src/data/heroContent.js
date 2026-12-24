@@ -33,7 +33,7 @@ export const HERO = {
   social: {
     linkedin: "https://www.linkedin.com/in/dr-puspak-samal-a86771280/",
     facebook: "https://www.facebook.com/profile.php?id=100093944354071",
-    instagram: "https://www.instagram.com/dr_puspak_samal/",
+    instagram: "https://www.instagram.com/dr_pushpak_samal/",
     youtube: "https://www.youtube.com/@Prof.Dr.PuspakSamalorthospinec",
   },
   clinics: [

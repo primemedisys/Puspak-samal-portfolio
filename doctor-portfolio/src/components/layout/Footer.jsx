@@ -119,25 +119,34 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-x flex flex-col gap-3 py-5 text-xs text-slate-400 max-md:pb-20 max-sm:gap-2 max-sm:pt-4 max-sm:!pb-28 max-sm:text-center max-sm:text-[11px] max-sm:[&_p]:justify-center md:flex-row md:items-center md:justify-between">
+        <div className="container-x flex flex-col gap-2 py-4 text-xs text-slate-400 max-sm:text-center max-sm:text-[11px] md:flex-row md:items-center md:justify-between md:gap-6">
           <p className="max-w-xl">
             Information on this website is general and is not medical advice. It does not replace a consultation. In an emergency, call 108 or visit the nearest hospital.
           </p>
-          <div className="flex flex-col gap-1.5 md:items-end">
-            <p>© {new Date().getFullYear()} {profile.name}. All rights reserved.</p>
-            <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span>
-                Designed &amp; Developed by{' '}
-                <a href={DEVELOPER.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-brand-300 hover:underline">
-                  {DEVELOPER.name}
-                  <SocialIcon id="github" className="size-3.5" />
-                </a>
-              </span>
-              <Link to={user ? homeFor(user.role) : '/login'} className="inline-flex items-center gap-1 rounded-full border border-white/15 px-2.5 py-1 font-medium text-slate-300 transition hover:border-brand-300 hover:text-white">
-                <StaffIcon className="size-3" aria-hidden="true" /> {user ? 'Dashboard' : 'Login'}
-              </Link>
-            </p>
+          <p>© {new Date().getFullYear()} {profile.name}. All rights reserved.</p>
+        </div>
+      </div>
+
+      {/* Developer credit on the left, staff login on the right. Extra bottom space keeps both clear of the floating buttons. */}
+      <div className="border-t border-white/10">
+        <div className="container-x flex items-center justify-between gap-3 py-4 text-xs text-slate-400 max-md:pb-20 max-sm:text-[11px]">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+            <span>
+              Designed &amp; Developed by <span className="font-semibold text-brand-300">{DEVELOPER.name}</span>
+            </span>
+            <span className="flex gap-2">
+              {['github', 'linkedin']
+                .filter((id) => DEVELOPER[id])
+                .map((id) => (
+                  <a key={id} href={DEVELOPER[id]} target="_blank" rel="noopener noreferrer" aria-label={`${DEVELOPER.name} on ${SOCIAL_LABELS[id] || 'GitHub'}`} className="grid size-7 place-items-center rounded-full border border-white/15 text-white transition hover:border-brand-300 hover:text-brand-300">
+                    <SocialIcon id={id} className="size-3.5" />
+                  </a>
+                ))}
+            </span>
           </div>
+          <Link to={user ? homeFor(user.role) : '/login'} className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 font-medium text-slate-300 transition hover:border-brand-300 hover:text-white">
+            <StaffIcon className="size-3.5" aria-hidden="true" /> {user ? 'Dashboard' : 'Login'}
+          </Link>
         </div>
       </div>
     </footer>

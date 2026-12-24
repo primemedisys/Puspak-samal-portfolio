@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import usePrefersReducedMotion from '../../hooks/usePrefersReducedMotion';
 
 /**
- * "Dr. Puspak" stays fixed; only the last part ("Samal") is typed, held, erased and typed again.
+ * "Dr. Pushpak" stays fixed; only the last part ("Samal") is typed, held, erased and typed again.
  * Screen readers get the full name straight away, and reduced-motion visitors see it without animation.
  */
 export default function TypedName({ lead, typed, as: Tag = 'h1', className }) {

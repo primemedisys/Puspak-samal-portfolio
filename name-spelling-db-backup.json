@@ -1,0 +1,28 @@
+[
+ {
+  "collection": "testimonials",
+  "_id": "6b2a6b2f1185b1940c1e9cdb",
+  "old": {
+   "review": "Dr. Puspak Samal at Ortho Spine Care is an exceptional doctor with a deep understanding of orthopedic issues. His excellent treatment and compassionate care have made a significant impact on my recovery."
+  }
+ },
+ {
+  "collection": "testimonials",
+  "_id": "6b2a6b2f1185b1940c1e9cdc",
+  "old": {
+   "review": "I had a great experience with Dr. Puspak Samal. Booking was easy, service was quick, and the supervision was good. The care provided was gentle and the prices were reasonable."
+  }
+ },
+ {
+  "collection": "portfoliosettings",
+  "_id": "6b2a6b2d1185b1940c1e9cc1",
+  "old": {
+   "profile.name": "Prof. Dr. Puspak Samal",
+   "profile.nameLead": "Dr. Puspak",
+   "profile.intro": "Dr. Puspak Samal is a highly experienced and compassionate Orthopaedics & Spine Surgeon dedicated to providing exceptional patient care.",
+   "profile.summary": "Dr. Puspak Samal is a highly experienced orthopaedic surgeon based in Bhubaneswar, Odisha. He is extensively trained in trauma and spine surgery and is well-recognised for his expertise in joint replacement and arthroscopy. Dr. Samal has completed multiple prestigious fellowships, including an international trauma fellowship in Korea and a specialised fellowship in spine surgery.",
+   "profile.biography.0": "Prof. Dr. Puspak Samal is a highly acclaimed and trusted Orthopaedic and Spine Surgeon in Bhubaneswar, known for his expertise in advanced spine surgery, joint replacement, and complex trauma care. With over 12 years of clinical and academic experience, he is currently serving as Senior Consultant Orthopaedics & Spine Surgeon at KIMS Superspeciality Hospital, Bhubaneswar. Formerly, he was Senior Consultant Orthopaedics at IMS & SUM Hospital and Professor of Orthopaedics at IMS & SUM Ultimate Medicare, Bhubaneswar.",
+   "youtube.videos.1.title": "Knee Osteoarthritis – Dr. Puspak Samal"
+  }
+ }
+]

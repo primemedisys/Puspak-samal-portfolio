@@ -14,8 +14,8 @@ const settingsSchema = new mongoose.Schema(
     key: { type: String, default: 'main', unique: true },
 
     profile: {
-      name: str(80), // "Prof. Dr. Puspak Samal"
-      nameLead: str(40), // constant part of the hero name, e.g. "Dr. Puspak"
+      name: str(80), // "Prof. Dr. Pushpak Samal"
+      nameLead: str(40), // constant part of the hero name, e.g. "Dr. Pushpak"
       nameTyped: str(40), // typed part, e.g. "Samal"
       designation: str(140),
       title: str(80),

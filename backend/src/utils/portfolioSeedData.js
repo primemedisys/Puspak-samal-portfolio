@@ -190,7 +190,7 @@ export default {
     },
     social: {
       facebook: "https://www.facebook.com/profile.php?id=100093944354071",
-      instagram: "https://www.instagram.com/dr_puspak_samal/",
+      instagram: "https://www.instagram.com/dr_pushpak_samal/",
       linkedin: "https://www.linkedin.com/in/dr-puspak-samal-a86771280/",
       youtube: "https://www.youtube.com/@Prof.Dr.PuspakSamalorthospinec",
     },

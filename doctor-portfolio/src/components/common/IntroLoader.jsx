@@ -85,7 +85,7 @@ export default function IntroLoader() {
             <img src={media.logo} alt="" className="size-20 object-contain sm:size-24" />
           </span>
         </div>
-        <p className="mt-7 overflow-hidden pb-1 text-[32px] leading-tight font-bold tracking-tight text-[#102c46] sm:text-5xl dark:text-white" aria-label="Dr. Puspak Samal">
+        <p className="mt-7 overflow-hidden pb-1 text-[32px] leading-tight font-bold tracking-tight text-[#102c46] sm:text-5xl dark:text-white" aria-label="Dr. Pushpak Samal">
           {[...'Dr. Pushpak Samal'].map((letter, i) => (
             <span key={i} data-letter aria-hidden="true" className={i > 10 ? 'inline-block text-[#2563eb] dark:text-[#8ebcff]' : 'inline-block'}>
               {letter === ' ' ? '\u00a0' : letter}

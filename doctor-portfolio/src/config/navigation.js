@@ -19,4 +19,5 @@ export const footerLinks = [
   { label: 'Privacy Policy', to: '/privacy-policy' },
 ];
 
-export const DEVELOPER = { name: 'Bibhu Prasad', url: 'https://github.com/Mbibhuprasad' };
+// Footer credit. An icon is shown only for a link that is filled in.
+export const DEVELOPER = { name: 'Bibhu Prasad', github: 'https://github.com/Mbibhuprasad', linkedin: '' };
