@@ -1,0 +1,214 @@
+@import 'tailwindcss';
+
+/* Class-based dark mode: <html class="dark">, used by the website, the sign-in pages and the dashboard. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* One font family everywhere (website + dashboard). */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Medical blue */
+  --color-brand-50: #eef5ff;
+  --color-brand-100: #d9e8ff;
+  --color-brand-200: #bcd6ff;
+  --color-brand-300: #8ebcff;
+  --color-brand-400: #5996fb;
+  --color-brand-500: #3373f2;
+  --color-brand-600: #1f5ad9;
+  --color-brand-700: #1a48b4;
+  --color-brand-800: #1b3f8f;
+  --color-brand-900: #1b3771;
+  --color-brand-950: #13234a;
+
+  /* Professional green */
+  --color-accent-50: #ecfdf5;
+  --color-accent-100: #d1fae5;
+  --color-accent-200: #a7f3d0;
+  --color-accent-300: #6ee7b7;
+  --color-accent-400: #34d399;
+  --color-accent-500: #10b981;
+  --color-accent-600: #059669;
+  --color-accent-700: #047857;
+  --color-accent-800: #065f46;
+  --color-accent-900: #064e3b;
+  --color-accent-950: #022c22;
+
+  /* Dark charcoal typography */
+  --color-ink: #0f172a;
+  --color-night: #070d1a;
+  /* Public website dark mode: neutral charcoal page and card surfaces */
+  --color-coal: #0a0b0f;
+  --color-surface: #14161c;
+
+  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 6px 18px -8px rgb(15 23 42 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(15 23 42 / 0.04), 0 18px 40px -16px rgb(26 72 180 / 0.28);
+  --shadow-glow: 0 0 0 1px rgb(51 115 242 / 0.18), 0 14px 32px -14px rgb(31 90 217 / 0.35);
+
+  --animate-progress: progress linear forwards;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-glow: glow 4s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.6s ease-out both;
+  --animate-orbit: orbit 18s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.4s ease-out infinite;
+  --animate-caret: caret 1s steps(1) infinite;
+
+  @keyframes float {
+    50% { translate: 0 -10px; }
+  }
+  @keyframes glow {
+    50% { opacity: 0.45; scale: 1.07; }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; translate: 0 10px; }
+  }
+  @keyframes progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes orbit {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 0.55; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+  @keyframes caret {
+    50% { opacity: 0; }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-padding-top: 92px; /* anchors land below the floating navbar */
+  }
+
+  body {
+    @apply bg-white font-sans text-[15px] text-slate-600 antialiased dark:bg-night dark:text-slate-300;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-semibold tracking-tight text-ink dark:text-white;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    @apply bg-brand-100 text-brand-950;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+}
+
+/* One accent per card. --tone paints borders/glows, --tone-ink is the readable text shade. */
+.tone-blue { --tone: 51 115 242; --tone-ink: 26 72 180; }
+.tone-green { --tone: 16 185 129; --tone-ink: 4 120 87; }
+.tone-purple { --tone: 139 92 246; --tone-ink: 109 40 217; }
+.tone-orange { --tone: 249 115 22; --tone-ink: 194 65 12; }
+.dark .tone-blue { --tone-ink: 142 188 255; }
+.dark .tone-green { --tone-ink: 110 231 183; }
+.dark .tone-purple { --tone-ink: 196 181 253; }
+.dark .tone-orange { --tone-ink: 253 186 116; }
+
+/* Public website palette (the dashboard keeps its own) */
+body:has([data-site]) {
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-ink: #102c46;
+}
+html:not(.dark) body:has([data-site]) {
+  --color-slate-500: #536579;
+}
+
+/* Public website in dark mode (the dashboard keeps its own navy background) */
+.dark body:has([data-site]) {
+  background-color: var(--color-coal);
+}
+
+/* Page-width container used by every section: 87% of the screen */
+@utility container-x {
+  @apply mx-auto w-[87%];
+}
+
+/* Compact vertical rhythm for public sections */
+@utility section-y {
+  @apply py-8 sm:py-14 lg:py-16;
+}
+
+/* Frosted surface: navbar, floating buttons, small overlays */
+@utility glass {
+  @apply border border-white/60 bg-white/70 backdrop-blur-xl dark:border-white/10 dark:bg-surface/65;
+}
+
+/* Standard card surface */
+@utility card {
+  @apply rounded-2xl border border-slate-200/80 bg-white shadow-soft dark:border-white/10 dark:bg-surface;
+}
+
+/*
+ * The one hover treatment for every interactive card: accent border and glow, slight lift.
+ * The accent is a single colour per card, taken from --tone (see .tone-* below) – never a mix.
+ * The lift uses `translate`, so it does not fight GSAP, which animates `transform`.
+ */
+@utility card-hover {
+  @apply transition-[border-color,box-shadow,translate] duration-300 ease-out hover:-translate-y-0.5 motion-reduce:hover:translate-y-0;
+
+  &:hover,
+  &:focus-within {
+    border-color: rgb(var(--tone, 51 115 242) / 0.55);
+    box-shadow: 0 0 0 1px rgb(var(--tone, 51 115 242) / 0.16), 0 16px 34px -18px rgb(var(--tone, 51 115 242) / 0.55);
+  }
+}
+
+/* Soft icon tile in the card's own accent colour */
+@utility tone-chip {
+  color: rgb(var(--tone-ink, 26 72 180));
+  background-color: rgb(var(--tone, 51 115 242) / 0.1);
+  box-shadow: inset 0 0 0 1px rgb(var(--tone, 51 115 242) / 0.18);
+}
+
+@utility tone-text {
+  color: rgb(var(--tone-ink, 26 72 180));
+}
+
+/* Small uppercase label above section titles: "— ABOUT THE DOCTOR" */
+@utility eyebrow {
+  @apply inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] text-brand-700 uppercase dark:text-brand-300;
+}
+
+/* Highlighted words in titles: one solid accent */
+@utility text-highlight {
+  @apply text-brand-600 dark:text-brand-300;
+}
+
+/* Horizontal rails: scroll without a visible scrollbar */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ScrollSmoother drives scrolling – the CSS smooth behaviour would fight it. */
+html.has-smoother {
+  scroll-behavior: auto;
+}
